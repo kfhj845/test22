@@ -1,0 +1,29 @@
+# Unreal generated directories
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+
+# Build artifacts
+Build/
+*.target
+*.modules
+*.dll
+*.pdb
+*.exp
+*.lib
+*.obj
+
+# IDE and local files
+.vs/
+.vscode/
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+
+# OS files
+Thumbs.db
+Desktop.ini

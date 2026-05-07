@@ -1,0 +1,134 @@
+Dark Ruins Megascans Sample - Next Implementation Plan and Required Assets
+
+Current playable setup
+----------------------
+- Main map uses /Game/Blueprints/BP_GreystoneGameMode.
+- BP_GreystoneGameMode uses Paragon Greystone's GreystonePlayerCharacter as the default pawn.
+- Legacy movement input mappings were added for WASD, mouse look, gamepad look, jump, and ResetVR.
+- XRBase is enabled because the Paragon Greystone blueprint references XR reset functionality.
+
+Final gameplay goal
+-------------------
+The player controls Greystone inside the dungeon, finds monsters, fights them, and wins after defeating all required monsters.
+
+Implementation tasks
+--------------------
+1. Player melee attack
+- Add an attack input, preferably Left Mouse Button or keyboard key.
+- Play a Greystone attack montage or animation.
+- Add attack cooldown and prevent overlapping attacks.
+- Add melee hit detection using a forward trace, sphere trace, or weapon collision window.
+- Apply damage to hit monsters.
+
+2. Player combat state
+- Add player health.
+- Add death handling.
+- Add hit reaction feedback.
+- Optionally add blocking, dodge, or stamina later.
+
+3. Monster character blueprint
+- Create one base monster blueprint.
+- Add health, damage, movement speed, attack range, and death state.
+- Add receive damage handling.
+- Add death animation and disable collision after death.
+
+4. Monster AI
+- Add AI controller.
+- Detect the player by distance, sight, or perception.
+- Chase the player.
+- Attack when in range.
+- Stop attacking when dead or when the player is dead.
+- Start simple in Blueprint, then move to Behavior Tree and Blackboard if needed.
+
+5. Monster spawning and placement
+- Place monsters manually in the dungeon for the first pass.
+- Later add spawn point blueprints if encounters should reset or scale.
+- Make sure monsters are on valid navigation areas.
+
+6. Navigation
+- Add or verify Nav Mesh Bounds Volume around playable dungeon areas.
+- Confirm monsters can path to Greystone.
+- Tune blocked corridors, stairs, and collision if monsters get stuck.
+
+7. Objective and win condition
+- Track total monsters to defeat.
+- Increment defeated count when monsters die.
+- Show objective progress.
+- Trigger victory when all required monsters are defeated.
+- Optionally open a door, unlock an exit, or play a level sequence on victory.
+
+8. UI
+- Player health bar.
+- Monster health bar or floating damage feedback.
+- Objective text, for example: Monsters defeated 0 / 5.
+- Victory screen.
+- Death or retry screen.
+
+9. Audio and VFX
+- Sword swing sound.
+- Hit impact sound.
+- Monster attack sound.
+- Monster death sound.
+- Sword trail effect.
+- Hit impact effect.
+
+10. Polish and testing
+- Tune attack range and timing.
+- Tune monster speed and attack damage.
+- Test player start location.
+- Test collisions in narrow dungeon areas.
+- Test win and death flow.
+
+Required assets
+---------------
+Player-side assets
+- Greystone attack montage or attack animation assets.
+- Sword trail VFX.
+- Sword swing sound.
+- Hit impact VFX.
+- Hit impact sound.
+
+Monster assets
+- Monster skeletal mesh.
+- Monster skeleton.
+- Monster physics asset.
+- Monster materials and textures.
+- Idle animation.
+- Walk or run animation.
+- Attack animation.
+- Hit reaction animation.
+- Death animation.
+- Monster animation blueprint.
+
+AI and level assets
+- Monster blueprint.
+- Monster AI controller.
+- Optional Behavior Tree.
+- Optional Blackboard.
+- Optional EQS query assets.
+- Nav Mesh Bounds Volume in the playable dungeon area.
+- Optional monster spawn point blueprint.
+
+UI assets
+- Player HUD widget.
+- Player health bar widget.
+- Monster health bar widget or floating health widget.
+- Objective progress widget.
+- Victory widget.
+- Death widget.
+
+Optional encounter assets
+- Locked door or exit gate blueprint.
+- Door opening animation or timeline.
+- Trigger volume for starting encounters.
+- Level sequence for victory or dungeon clear moment.
+
+Suggested first milestone
+-------------------------
+Build the smallest complete combat loop first:
+1. One Greystone melee attack input.
+2. One monster type placed in the dungeon.
+3. Monster can chase and attack Greystone.
+4. Greystone can damage and kill the monster.
+5. UI shows player health and defeated monster count.
+6. Defeating all placed monsters shows a victory message.
